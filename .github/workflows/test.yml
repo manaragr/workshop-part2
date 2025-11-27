@@ -1,24 +1,23 @@
 name: Test
- 
+
 on:
+  push:
+    branches: [develop, main]
 
-    push:
+  pull_request:
+    branches: [develop, main]
 
-        branches: [develop, main]
-
-    pull_request:
-
-        branches: [develop, main]
- 
 jobs:
+  test:
+    runs-on: ubuntu-latest
 
-    test:
+    steps:
+      - name: Checkout code
 
-        runs-on: ubuntu-latest
+        uses: actions/checkout@v4
 
-        steps:
+      - name: Install dependencies
+        run: npm install
 
-            - name: Checkout code
-
-              uses: actions/checkout@v4
- 
+      - name: Run tests
+        run: npx cypress run
